@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
-  Gift,
   Lock,
   LogOut,
   Mail,
@@ -194,7 +193,11 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <div className="brand-mark">
-            <Gift size={21} />
+            <img
+              src="/images/claaps-logo.png"
+              alt="Claaps Logo"
+              className="brand-logo-img"
+            />
           </div>
           <div>
             <div className="brand-title">Claaps Secret Santa</div>
