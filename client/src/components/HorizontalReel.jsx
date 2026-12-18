@@ -98,36 +98,46 @@ export default function HorizontalReel({ reelNames, onRequestSpin }) {
 
   return (
     <div>
-      <div className="reel-wrapper" ref={viewportRef} aria-label="Secret Santa Horizontal Reel">
-        <div className="reel-fade-left" />
-        <div className="reel-fade-right" />
-        <div className="reel-pointer-top" />
-        <div className="reel-center-frame" />
-        <div className="reel-pointer-bottom" />
+      {phase !== 'revealed' && (
+        <div className="reel-frame-outer">
+          <div className="reel-wrapper" ref={viewportRef} aria-label="Secret Santa Horizontal Reel">
+            <div className="reel-fade-left" />
+            <div className="reel-fade-right" />
+            <div className="reel-pointer-top" />
+            <div className="reel-center-frame">
+              <span className="frame-corner tl" />
+              <span className="frame-corner tr" />
+              <span className="frame-corner bl" />
+              <span className="frame-corner br" />
+            </div>
+            <div className="reel-pointer-bottom" />
 
-        <div
-          className="reel-track"
-          style={{
-            transform: `translate3d(${trackOffset}px, -50%, 0)`,
-            transition: animateTransition
-              ? `transform ${SPIN_DURATION_MS}ms cubic-bezier(0.1, 0.86, 0.16, 1)`
-              : 'none',
-          }}
-        >
-          {cards.map((card, idx) => {
-            const isWinnerCard = phase === 'revealed' && idx === TARGET_INDEX;
-            return (
-              <div
-                key={card.id}
-                className={`reel-card ${isWinnerCard ? 'is-winner' : ''}`}
-              >
-                <div className="reel-monogram">{getInitials(card.name)}</div>
-                <div className="reel-name">{card.name}</div>
-              </div>
-            );
-          })}
+            <div
+              className="reel-track"
+              style={{
+                transform: `translate3d(${trackOffset}px, -50%, 0)`,
+                transition: animateTransition
+                  ? `transform ${SPIN_DURATION_MS}ms cubic-bezier(0.1, 0.86, 0.16, 1)`
+                  : 'none',
+              }}
+            >
+              {cards.map((card, idx) => {
+                const isWinnerCard = phase === 'revealed' && idx === TARGET_INDEX;
+                return (
+                  <div
+                    key={card.id}
+                    className={`reel-card ${isWinnerCard ? 'is-winner' : ''}`}
+                  >
+                    <div className="reel-card-accent" />
+                    <div className="reel-monogram">{getInitials(card.name)}</div>
+                    <div className="reel-name">{card.name}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
-      </div>
+      )}
 
       {errorMsg && (
         <div className="error-banner" role="alert">
@@ -153,14 +163,29 @@ export default function HorizontalReel({ reelNames, onRequestSpin }) {
       )}
 
       {phase === 'revealed' && winnerName && (
-        <div className="reveal-panel" role="status">
-          <div className="reveal-kicker">Your Secret Santa Match</div>
-          <div className="reveal-name">{winnerName}</div>
-          <div className="reveal-warning">
-            <EyeOff size={15} />
-            <span>
-              Note this name now — it will be hidden if you refresh or log in again.
-            </span>
+        <div className="reveal-frame-outer" role="status">
+          <div className="reveal-panel">
+            <div className="reveal-decor-top" aria-hidden="true">
+              <span>🎄</span>
+              <span>⭐</span>
+              <span>🎉</span>
+              <span>🎁</span>
+              <span>🔔</span>
+              <span>✨</span>
+            </div>
+
+            <div className="reveal-kicker">🎊 Congratulations! Your Secret Santa Match 🎊</div>
+            <div className="reveal-name">{winnerName}</div>
+            <p className="reveal-gift-msg">
+              🎁 Give a memorable present to <strong>{winnerName}</strong>!
+            </p>
+
+            <div className="reveal-warning">
+              <EyeOff size={16} style={{ flexShrink: 0 }} />
+              <span>
+                Note this name now — it will be hidden if you refresh or log in again.
+              </span>
+            </div>
           </div>
         </div>
       )}

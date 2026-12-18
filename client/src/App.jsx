@@ -6,7 +6,6 @@ import {
   Lock,
   LogOut,
   Mail,
-  ShieldCheck,
   Sparkles,
   Trees,
   Volume2,
@@ -321,10 +320,6 @@ export default function App() {
                 className="santa-avatar"
               />
               <div>
-                <div className="eyebrow" style={{ marginBottom: 8 }}>
-                  <ShieldCheck size={13} />
-                  <span>Nice List Verified</span>
-                </div>
                 <h2 className="welcome-name">Merry Christmas, {employee.name}!</h2>
                 <p className="welcome-sub">
                   {alreadyAllotted
