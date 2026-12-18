@@ -90,7 +90,7 @@ export default function App() {
     }
   }, []);
 
-  // Play Jingle Bells automatically on first interaction unless user stopped it
+  // Play Jingle Bells automatically on first user gesture (iOS Safari requires a real tap/click)
   useEffect(() => {
     const events = ['pointerdown', 'click', 'keydown', 'touchstart'];
 
@@ -98,12 +98,12 @@ export default function App() {
       events.forEach((ev) => window.removeEventListener(ev, tryStart));
     };
 
-    const tryStart = async () => {
+    const tryStart = () => {
       if (userStopped) {
         cleanup();
         return;
       }
-      const started = await christmasLofi.start();
+      const started = christmasLofi.start();
       if (started) {
         setMusicOn(true);
         cleanup();
@@ -111,19 +111,17 @@ export default function App() {
     };
 
     events.forEach((ev) => window.addEventListener(ev, tryStart));
-    tryStart();
-
     return cleanup;
   }, [userStopped]);
 
-  const handleToggleMusic = async () => {
+  const handleToggleMusic = () => {
     if (musicOn) {
       christmasLofi.stop();
       setMusicOn(false);
       setUserStopped(true);
     } else {
       setUserStopped(false);
-      const started = await christmasLofi.start();
+      const started = christmasLofi.start();
       setMusicOn(started);
     }
   };

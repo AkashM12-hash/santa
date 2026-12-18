@@ -183,21 +183,27 @@ class ChristmasLofiPlayer {
     this.timerId = setTimeout(this.scheduleLoop, 150);
   };
 
-  async start() {
+  start() {
     this.init();
+
+    // iOS Safari requires resume() and an initial audio node to be triggered
+    // synchronously inside the user's tap/click handler.
     if (this.ctx.state === 'suspended') {
       try {
-        await this.ctx.resume();
+        const silentBuffer = this.ctx.createBuffer(1, 1, 22050);
+        const source = this.ctx.createBufferSource();
+        source.buffer = silentBuffer;
+        source.connect(this.ctx.destination);
+        source.start(0);
       } catch {
-        return false;
+        // Ignore if buffer unlock fails
       }
+      this.ctx.resume().catch(() => {});
     }
-    if (this.ctx.state !== 'running') {
-      return false;
-    }
+
     if (this.isPlaying) return true;
     this.isPlaying = true;
-    this.nextNoteTime = this.ctx.currentTime + 0.08;
+    this.nextNoteTime = this.ctx.currentTime + 0.05;
     this.scheduleLoop();
     return true;
   }
