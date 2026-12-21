@@ -163,8 +163,32 @@ function getReelNames(excludeEmail) {
   return shuffle(names);
 }
 
+function getStats() {
+  const employees = loadEmployees();
+  if (!fs.existsSync(ASSIGNMENTS_PATH)) {
+    return {
+      totalParticipants: employees.length,
+      allottedCount: 0,
+    };
+  }
+  try {
+    const raw = fs.readFileSync(ASSIGNMENTS_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return {
+      totalParticipants: employees.length,
+      allottedCount: parsed && parsed.revealed ? Object.keys(parsed.revealed).length : 0,
+    };
+  } catch {
+    return {
+      totalParticipants: employees.length,
+      allottedCount: 0,
+    };
+  }
+}
+
 module.exports = {
   getLoginStatus,
   claimSpin,
   getReelNames,
+  getStats,
 };

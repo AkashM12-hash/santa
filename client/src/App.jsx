@@ -81,6 +81,18 @@ export default function App() {
   };
 
   useEffect(() => {
+    fetch('/api/stats')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.allottedCount === 'number') {
+          setStats({
+            totalParticipants: data.totalParticipants ?? 24,
+            allottedCount: data.allottedCount,
+          });
+        }
+      })
+      .catch(() => {});
+
     const saved = sessionStorage.getItem(SESSION_KEY);
     if (saved) {
       authenticate(saved, { silent: true }).finally(() => setRestoring(false));

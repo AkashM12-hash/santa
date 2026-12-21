@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
-const { getLoginStatus, claimSpin, getReelNames } = require('./store');
+const { getLoginStatus, claimSpin, getReelNames, getStats } = require('./store');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -12,6 +12,15 @@ app.use(express.json());
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
+});
+
+app.get('/api/stats', (_req, res) => {
+  try {
+    return res.json(getStats());
+  } catch (err) {
+    console.error('Stats error:', err);
+    return res.status(500).json({ error: 'Unable to load match stats.' });
+  }
 });
 
 app.post('/api/login', async (req, res) => {
