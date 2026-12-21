@@ -262,6 +262,10 @@ export default function App() {
                   <span>Secret Santa Draw</span>
                 </div>
                 <h1 className="hero-heading">Unwrap Your Secret Santa Match</h1>
+                <p className="hero-copy">
+                  Sign in with your registered Claaps email address to spin the holiday
+                  reel. Every colleague gets one confidential draw!
+                </p>
                 <div className="rule-callout">
                   <strong>Rule:</strong> You can log in and spin <strong>only once</strong>.
                   After your match is revealed, you cannot draw again.
@@ -269,6 +273,7 @@ export default function App() {
 
                 <form onSubmit={handleLoginSubmit} noValidate>
                   <label htmlFor="email-input" className="field-label">
+                    Work Email Address
                     Claaps / Company Email
                   </label>
                   <p className="field-hint">
@@ -365,7 +370,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        🎄 Confidential 1-to-1 Christmas Exchange • Names only • No self-matching
+        🎄 Confidential 1-to-1 Christmas Exchange •  No self-matching
       </footer>
     </div>
   );
